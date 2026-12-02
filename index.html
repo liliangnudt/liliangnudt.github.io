@@ -5,6 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <style>
+    .category-btn {
+      padding: 8px 16px;
+      margin: 5px;
+      border: 1px solid #0067c8;
+      background-color: white;
+      color: #0067c8;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    .category-btn:hover {
+      background-color: #f0f7ff;
+    }
+    .category-btn.active {
+      background-color: #0067c8;
+      color: white;
+    }
+    .paper-row {
+      transition: opacity 0.3s ease;
+    }
+    .paper-row.hidden {
+      display: none;
+    }
+    .paper-tag {
+      float: right;
+      padding: 3px 8px;
+      margin-left: 12px;
+      background-color: #0067c8;
+      color: white;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: normal;
+      vertical-align: middle;
+    }
+    .author-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .author-link:hover {
+      text-decoration: underline;
+    }
+    .empty-category-row {
+      display: none;
+    }
+    .empty-category-row.visible {
+      display: table-row;
+    }
+  </style>
 </head>
 
 <body>
@@ -87,6 +137,22 @@
             <td style="padding:20px;width:100%;vertical-align:middle">
               <heading>Research</heading>
               <p>
+                My research mainly focuses on machine learning and its applications in the following areas:
+              </p>
+              <ul>
+                <li>Retrieval System</li>
+                <li>Foundation Models</li>
+                <li>AI4Science</li>
+                <li>Graph Clustering</li>
+              </ul>
+              <div style="margin-bottom: 16px;">
+                <button class="category-btn active" data-category="all" onclick="filterPapers('all')">All</button>
+                <button class="category-btn" data-category="retrieval-system" onclick="filterPapers('retrieval-system')">Retrieval System</button>
+                <button class="category-btn" data-category="foundation-models" onclick="filterPapers('foundation-models')">Foundation Models</button>
+                <button class="category-btn" data-category="ai4science" onclick="filterPapers('ai4science')">AI4Science</button>
+                <button class="category-btn" data-category="graph-clustering" onclick="filterPapers('graph-clustering')">Graph Clustering</button>
+              </div>
+              <p>
                 Representative papers are <span class="highlight">highlighted</span>.
               </p>
             </td>
@@ -98,7 +164,7 @@
 
 <!--------------------------------------------------------------------------------------------------------------------------->
   <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin:0 auto;"><tbody>
-            <tr bgcolor="#ffffd0">
+            <tr class="paper-row" data-category="ai4science" bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/RNA.jpg' width="160">
@@ -131,6 +197,7 @@
 <!--                 We propose a reinforced multi-view bipartite graph clustering. -->
               </p>
             </td>
+          </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
             <!-- <tr bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
@@ -154,16 +221,13 @@
               <br>
               <em>Preprint </em>, 2025
               <br>
-<!--               <a href="https://ieeexplore.ieee.org/document/10109823">Paper</a> -->
-<!--               / -->
-<!--               <a href="https://github.com/liliangnudt/G-DNO">Code</a> -->
               <p></p>
               <p style="text-align:justify">
-<!--                 We propose a reinforced multi-view bipartite graph clustering. -->
               </p>
-            </td> -->
-          </tr> <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr bgcolor="#ffffd0">
+            </td>
+          </tr> -->
+<!--------------------------------------------------------------------------------------------------------------------------->
+            <tr class="paper-row" data-category="graph-clustering" bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
 <!--                 <img src='images/preprint.jpg' width="160"> -->
@@ -198,7 +262,7 @@
             </td>
           </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr bgcolor="#ffffd0">
+            <tr class="paper-row" data-category="graph-clustering" bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/JetBGC.jpg' width="160">
@@ -233,7 +297,7 @@ structures from a global perspective. We reveal that the proposed structural fus
             </td>
           </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr bgcolor="#ffffd0">
+            <tr class="paper-row" data-category="graph-clustering" bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/AE.png' width="160">
@@ -269,7 +333,7 @@ structures from a global perspective. We reveal that the proposed structural fus
             </td>
           </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr bgcolor="#ffffd0">
+            <tr class="paper-row" data-category="graph-clustering" bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/Liang_TKDE23.png' width="160">
@@ -304,7 +368,7 @@ structures from a global perspective. We reveal that the proposed structural fus
             </td>
           </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr bgcolor="#ffffd0">
+            <tr class="paper-row" data-category="graph-clustering" bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/Liang_TNNLS22.png' width="160">
@@ -337,7 +401,7 @@ structures from a global perspective. We reveal that the proposed structural fus
             </td>
           </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr bgcolor="#ffffd0">
+            <tr class="paper-row" data-category="graph-clustering" bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/Liang_MM22.png' width="160">
@@ -372,7 +436,7 @@ structures from a global perspective. We reveal that the proposed structural fus
             </td>
           </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr bgcolor="#ffffd0">
+            <tr class="paper-row" data-category="graph-clustering" bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/TFMKC.PNG' width="160">
@@ -400,9 +464,8 @@ structures from a global perspective. We reveal that the proposed structural fus
               </p>
             </td>
           </tr>
-<table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr bgcolor="#ffffd0">
+            <tr class="paper-row" data-category="ai4science" bgcolor="#ffffd0">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/RNA.jpg' width="160">
@@ -429,7 +492,6 @@ structures from a global perspective. We reveal that the proposed structural fus
             </td>
           </tr>
 <!--        paper_list-->
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 <tr class="paper-row" data-category="foundation-models">
   <td style="padding:20px;width:25%;vertical-align:middle"><div class="one"><img src="images/lrm_survey.png" width="160" alt="Efficient Inference for Large Reasoning Models survey"></div></td>
   <td style="padding:20px;width:75%;vertical-align:middle">
@@ -442,7 +504,7 @@ structures from a global perspective. We reveal that the proposed structural fus
 </tr>
 
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr>
+            <tr class="paper-row" data-category="graph-clustering">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/IDCRN.png' width="160">
@@ -478,7 +540,7 @@ structures from a global perspective. We reveal that the proposed structural fus
             </td>
           </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr>
+            <tr class="paper-row" data-category="graph-clustering">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/liu_SCGC.png' width="160">
@@ -514,7 +576,7 @@ structures from a global perspective. We reveal that the proposed structural fus
             </td>
           </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr>
+            <tr class="paper-row" data-category="graph-clustering">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/liu_HSAN.png' width="160">
@@ -550,7 +612,7 @@ structures from a global perspective. We reveal that the proposed structural fus
             </td>
           </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
-            <tr>
+            <tr class="paper-row" data-category="graph-clustering">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
                 <img src='images/Pei_AAAI22.png' width="160">
@@ -584,8 +646,11 @@ structures from a global perspective. We reveal that the proposed structural fus
               </p>
             </td>
           </tr>
-<table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-
+          <tr class="empty-category-row" id="empty-category-row">
+            <td colspan="2" style="padding:20px;text-align:center;color:#666;">
+              Coming soon.
+            </td>
+          </tr>
 <!--------------------------------------------------------------------------------------------------------------------------->
   </tbody></table>
 
@@ -642,5 +707,110 @@ structures from a global perspective. We reveal that the proposed structural fus
   </tbody></table>
 
 <p align="center">Design and source code from <a href="https://jonbarron.info/">Jon Barron</a>'s website</p>
+<script>
+  function filterPapers(category) {
+    // Update button states
+    const buttons = document.querySelectorAll('.category-btn');
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-category') === category) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    // Filter papers
+    let visibleCount = 0;
+    const papers = document.querySelectorAll('.paper-row');
+    papers.forEach(paper => {
+      if (category === 'all' || paper.getAttribute('data-category') === category) {
+        paper.classList.remove('hidden');
+        visibleCount += 1;
+      } else {
+        paper.classList.add('hidden');
+      }
+    });
+
+    // Show placeholder if the selected category has no papers yet
+    const emptyRow = document.getElementById('empty-category-row');
+    if (emptyRow) {
+      if (visibleCount === 0) {
+        emptyRow.classList.add('visible');
+      } else {
+        emptyRow.classList.remove('visible');
+      }
+    }
+  }
+
+  // Style author links to look like plain text
+  function styleAuthorLinks() {
+    const nonAuthorTexts = new Set([
+      'Paper', 'Code', 'Model', 'Data', 'Homepage', 'Project',
+      '[Preprint]', '[IEEE Xplore]', '[pdf]', '[Code]', '[Link]'
+    ]);
+    const papers = document.querySelectorAll('.paper-row');
+    papers.forEach(paper => {
+      const paperTd = paper.querySelectorAll('td')[1];
+      if (paperTd) {
+        const allLinks = paperTd.querySelectorAll('a');
+        allLinks.forEach(link => {
+          const text = link.textContent.trim();
+          if (!nonAuthorTexts.has(text) &&
+              !link.querySelector('papertitle') &&
+              !text.includes('arxiv.org') && !text.includes('github.com') &&
+              !text.includes('huggingface.co')) {
+            link.classList.add('author-link');
+          }
+        });
+      }
+    });
+  }
+
+  // Add category tags to papers at the conference/venue line
+  function addPaperTags() {
+    const categoryMap = {
+      'retrieval-system': 'Retrieval System',
+      'foundation-models': 'Foundation Models',
+      'ai4science': 'AI4Science',
+      'graph-clustering': 'Graph Clustering'
+    };
+
+    const papers = document.querySelectorAll('.paper-row');
+    papers.forEach(paper => {
+      const category = paper.getAttribute('data-category');
+      if (category && categoryMap[category]) {
+        const paperTd = paper.querySelectorAll('td')[1];
+        if (paperTd && !paperTd.querySelector('.paper-tag')) {
+          const tag = document.createElement('span');
+          tag.className = 'paper-tag';
+          tag.textContent = categoryMap[category];
+
+          const emTag = paperTd.querySelector('em');
+          if (emTag) {
+            emTag.parentNode.insertBefore(tag, emTag);
+          } else {
+            const preprintLink = Array.from(paperTd.querySelectorAll('a')).find(
+              a => a.textContent.trim() === '[Preprint]'
+            );
+            if (preprintLink) {
+              preprintLink.parentNode.insertBefore(tag, preprintLink);
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function initPapers() {
+    styleAuthorLinks();
+    addPaperTags();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPapers);
+  } else {
+    initPapers();
+  }
+</script>
 </body>
 </html>
